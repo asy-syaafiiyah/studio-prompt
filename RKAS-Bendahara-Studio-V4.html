@@ -1147,7 +1147,6 @@ function updateContextualUI() {
     $('planningInputsWrap').hidden = true;
     $('selectedWrap').hidden = false;
     $('volumeCalibDetails').hidden = false;
-    $('volumeCalibDetails').open = false;
     $('complianceDetails').hidden = false;
     $('quotaPills').hidden = false;
     $('step1Title').textContent = '1. Instruksi Revisi & Kunci Kesinambungan Dokumen';
@@ -1168,7 +1167,6 @@ function updateContextualUI() {
     $('needsCatalogWrap').hidden = isFileOnly;
     $('selectedWrap').hidden = true;
     $('volumeCalibDetails').hidden = false;
-    $('volumeCalibDetails').open = false;
     $('complianceDetails').hidden = false;
     $('quotaPills').hidden = false;
     $('step1Title').textContent = '1. Data Inti, Pagu per Sumber Dana & Kebutuhan';
@@ -1183,7 +1181,6 @@ function updateContextualUI() {
     $('needsCatalogWrap').hidden = isFileOnly;
     $('selectedWrap').hidden = false;
     $('volumeCalibDetails').hidden = false;
-    $('volumeCalibDetails').open = false;
     $('complianceDetails').hidden = false;
     $('quotaPills').hidden = false;
     $('step1Title').textContent = '1. Basis Data, Pagu & Kebutuhan Paket Fase 1';
@@ -1200,7 +1197,6 @@ function updateContextualUI() {
     $('needsCatalogWrap').hidden = true;
     $('selectedWrap').hidden = false;
     $('volumeCalibDetails').hidden = false;
-    $('volumeCalibDetails').open = isM0;
     $('complianceDetails').hidden = false;
     $('quotaPills').hidden = isM0;
     $('step1Title').textContent = isM0
@@ -1216,7 +1212,6 @@ function updateContextualUI() {
     $('planningInputsWrap').hidden = true;
     $('selectedWrap').hidden = false;
     $('volumeCalibDetails').hidden = (task.id === 'M3');
-    $('volumeCalibDetails').open = false;
     $('complianceDetails').hidden = false;
     $('quotaPills').hidden = (task.id === 'M3');
     $('step1Title').textContent = '1. Data RKAS & Keterangan Tambahan';
@@ -1638,6 +1633,7 @@ function selectTask(taskId, options = {}) {
 
   clearOutput();
   refreshUI(shouldSave);
+  $('volumeCalibDetails').open = !!(task && task.id === 'M0');
 
   $('sidebar').classList.remove('open');
   $('navToggle').setAttribute('aria-expanded', 'false');
